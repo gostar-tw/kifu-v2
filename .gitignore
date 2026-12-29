@@ -6,3 +6,7 @@ __pycache__/
 *.in
 *.out
 *.err
+kg
+kg/
+ask.cfg
+logs/
