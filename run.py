@@ -86,12 +86,24 @@ section{break-inside:avoid;border-top:3px solid #e3dccb;padding-top:12px;margin-
 .cp{margin:6px 0 0;font-size:18px;line-height:1.5}.rl{margin:2px 0 0;font-size:15px;color:#5f594c}.o{color:#e8590c}
 table{border-collapse:collapse;width:100%;font-size:18px;margin:8px 0}th,td{border-bottom:1px solid #e3dccb;padding:6px 8px;text-align:left}th{color:#5f594c;font-size:15px}.n{text-align:right}'''
 
+def from_file(p):
+    """kifu-ci 交過來的盤面檔（不含名字）：{g,size,mv:[[x,y]],col:[1|2],setup,side,lv,re}"""
+    j = json.load(open(p, encoding='utf-8'))
+    if int(j.get('size') or 0) != 19: sys.exit('不是 19 路，v2.0 目前只做 19 路')
+    if j.get('setup'): sys.exit('有讓子／預擺的棋子，v2.0 目前不處理')
+    moves = [['B' if c == 1 else 'W', 'pass' if x < 0 else C[x] + str(19 - y)] for (x, y), c in zip(j['mv'], j['col'])]
+    g = {'ev': '強度 %s' % j.get('lv', ''), 'pb': '', 'pw': '', 're': j.get('re', ''), '_kid': 'W' if j.get('side') == 'w' else 'B'}
+    return g, moves
+
 def main(code):
-    t0 = time.time(); g = fetch(code); moves = decode(g); n = len(moves)
+    t0 = time.time()
+    if os.environ.get('GAME_FILE'): g, moves = from_file(os.environ['GAME_FILE'])
+    else: g = fetch(code); moves = decode(g)
+    n = len(moves)
     B, caps, bad = boards(moves)
     if bad: sys.exit('棋譜重排有 %d 手不合法，停止' % bad)
     ev, pb, pw = g.get('ev', ''), g.get('pb', ''), g.get('pw', '')
-    kid = 'W' if (pb and pb in ev) else 'B'
+    kid = g.get('_kid') or ('W' if (pb and pb in ev) else 'B')
     base = {"moves": moves, "rules": "chinese", "komi": 7.5, "boardXSize": 19, "boardYSize": 19, "includePVVisits": True, "analysisPVLen": 16}
     r1 = katago([dict(base, id='p1', analyzeTurns=list(range(n + 1)), maxVisits=V1)], 'p1')
     R = {j['turnNumber']: j for j in r1}; assert len(R) == n + 1
