@@ -1,0 +1,8 @@
+out/
+logs/
+kg/
+__pycache__/
+*.cfg
+*.in
+*.out
+*.err
