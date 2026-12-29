@@ -1,0 +1,291 @@
+{
+ "code": "SPQ7NM",
+ "ran": 1798526856,
+ "ai": "強度 9",
+ "moves": 241,
+ "kid": "B",
+ "result": "黑中押勝",
+ "cpu": 4,
+ "visits": [
+  50,
+  400,
+  200
+ ],
+ "seconds": {
+  "p1": 1011,
+  "p2": 533,
+  "total": 1549
+ },
+ "finalLead": 65.7,
+ "picks": [
+  {
+   "move": 63,
+   "actual": "H3",
+   "best": "E11",
+   "bestVisits": 364,
+   "win0": 59,
+   "win1": 22,
+   "loss": 4.8,
+   "why": "勝率",
+   "lineBest": [
+    "E11",
+    "F11",
+    "F10",
+    "C10",
+    "F9",
+    "B10",
+    "C6",
+    "B8"
+   ],
+   "lineActual": [
+    "C10",
+    "O17",
+    "P17",
+    "O16",
+    "M16",
+    "O9",
+    "O14"
+   ]
+  },
+  {
+   "move": 69,
+   "actual": "D12",
+   "best": "O9",
+   "bestVisits": 227,
+   "win0": 37,
+   "win1": 7,
+   "loss": 6.3,
+   "why": "勝率",
+   "lineBest": [
+    "O9",
+    "A13",
+    "O17",
+    "M8",
+    "O15",
+    "P17"
+   ],
+   "lineActual": [
+    "P17",
+    "M17",
+    "L16"
+   ]
+  },
+  {
+   "move": 89,
+   "actual": "E5",
+   "best": "D3",
+   "bestVisits": 384,
+   "win0": 45,
+   "win1": 3,
+   "loss": 9.7,
+   "why": "勝率",
+   "lineBest": [
+    "D3",
+    "E4",
+    "E3",
+    "C3",
+    "F4",
+    "K12",
+    "B5",
+    "B4"
+   ],
+   "lineActual": [
+    "E4",
+    "F6",
+    "D3",
+    "M17",
+    "M15"
+   ]
+  },
+  {
+   "move": 93,
+   "actual": "B5",
+   "best": "D2",
+   "bestVisits": 380,
+   "win0": 89,
+   "win1": 75,
+   "loss": 3.0,
+   "why": "勝率",
+   "lineBest": [
+    "D2",
+    "C3",
+    "R15",
+    "R16",
+    "S14",
+    "Q14",
+    "O17"
+   ],
+   "lineActual": [
+    "B4",
+    "D2",
+    "A5",
+    "R15",
+    "R16",
+    "S14",
+    "Q14"
+   ]
+  },
+  {
+   "move": 95,
+   "actual": "A6",
+   "best": "D2",
+   "bestVisits": 379,
+   "win0": 75,
+   "win1": 25,
+   "loss": 6.9,
+   "why": "勝率",
+   "lineBest": [
+    "D2",
+    "A5",
+    "R15",
+    "R16",
+    "M17",
+    "M15",
+    "O17"
+   ],
+   "lineActual": [
+    "D3",
+    "M17",
+    "M15",
+    "O17",
+    "L18",
+    "K17"
+   ]
+  },
+  {
+   "move": 99,
+   "actual": "C3",
+   "best": "M17",
+   "bestVisits": 354,
+   "win0": 30,
+   "win1": 5,
+   "loss": 6.1,
+   "why": "勝率",
+   "lineBest": [
+    "M17",
+    "M15",
+    "O17",
+    "L18",
+    "O9",
+    "N9"
+   ],
+   "lineActual": [
+    "B3",
+    "R15",
+    "S15"
+   ]
+  },
+  {
+   "move": 223,
+   "actual": "P15",
+   "best": "N6",
+   "bestVisits": 153,
+   "win0": 100,
+   "win1": 53,
+   "loss": 4.2,
+   "why": "勝率",
+   "lineBest": [
+    "N6",
+    "M9",
+    "A15",
+    "H14"
+   ],
+   "lineActual": [
+    "N6",
+    "M9",
+    "N10",
+    "N5",
+    "M6",
+    "M5",
+    "A16",
+    "A14"
+   ]
+  },
+  {
+   "move": 225,
+   "actual": "M5",
+   "best": "M9",
+   "bestVisits": 371,
+   "win0": 48,
+   "win1": 17,
+   "loss": 1.8,
+   "why": "勝率",
+   "lineBest": [
+    "M9",
+    "N10",
+    "M5",
+    "N6",
+    "N5",
+    "A15",
+    "A14",
+    "H14"
+   ],
+   "lineActual": [
+    "M9",
+    "A15",
+    "L5",
+    "K5",
+    "N5",
+    "S17",
+    "S16",
+    "R17"
+   ]
+  },
+  {
+   "move": 227,
+   "actual": "K5",
+   "best": "M9",
+   "bestVisits": 271,
+   "win0": 92,
+   "win1": 12,
+   "loss": 2.4,
+   "why": "勝率",
+   "lineBest": [
+    "M9",
+    "N10",
+    "N6",
+    "M7",
+    "K5",
+    "A15",
+    "H14",
+    "T7"
+   ],
+   "lineActual": [
+    "M9",
+    "A15",
+    "N5",
+    "L4",
+    "N6",
+    "N4"
+   ]
+  },
+  {
+   "move": 235,
+   "actual": "D19",
+   "best": "M9",
+   "bestVisits": 305,
+   "win0": 99,
+   "win1": 4,
+   "loss": 4.9,
+   "why": "勝率",
+   "lineBest": [
+    "M9",
+    "N10",
+    "A18",
+    "A15",
+    "B18",
+    "A14",
+    "A13",
+    "H14"
+   ],
+   "lineActual": [
+    "B18",
+    "S17",
+    "S16",
+    "O16",
+    "N15",
+    "R17"
+   ]
+  }
+ ]
+}
