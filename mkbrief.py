@@ -18,6 +18,8 @@ for f in sorted(os.listdir(J)):
     s += '- 對局：19 路，AI 強度 %s，共 %d 手，%s\n' % (job.get('lv', ''), r['moves'], job.get('re', '') or r.get('result', ''))
     s += '- 分析的一方：%s（b=黑 w=白），小朋友執%s；終局 KataGo 估計黑方 %s 目\n\n' % ('b' if r['kid'] == 'B' else 'w', kid, r.get('finalLead', ''))
     s += '## 解說原則（一定要照做，跟 README、skill 衝突時以這裡為準）\n' + rules + '\n\n'
+    extra = [str(x).strip() for x in (job.get('rules2') or []) if str(x).strip()]
+    if extra: s += '### 老師加的原則（跟上面衝突時，以老師加的為準）\n' + '\n'.join('- ' + x for x in extra) + '\n\n'
     s += '## 重量版 KataGo 挑出的手（只講這 %d 手）\n' % len(r['picks'])
     for p in r['picks']:
         s += '第 %d 手 %s %s｜KataGo 建議 %s（%d 次搜尋裡 %d 次在算它）｜%s勝率 %d%% → %d%%｜這手虧約 %.1f 目｜建議手順（從%s開始輪流，參考圖照抄）：%s｜實戰之後 KataGo 預想的手順（從%s開始輪流）：%s\n' % (
