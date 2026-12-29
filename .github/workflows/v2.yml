@@ -2,18 +2,38 @@ name: 講評 v2.0（重量版 KataGo）
 on:
   workflow_dispatch:
     inputs:
-      code:
-        description: 棋譜短碼（例如 VMVTR3）
+      codes:
+        description: 棋譜短碼。可以一次貼好幾個，用空白隔開（最多 10 個）
         required: true
 permissions:
   contents: read
-concurrency:
-  group: v2-${{ inputs.code }}
-  cancel-in-progress: false
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - id: p
+        env:
+          CODES: ${{ inputs.codes }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re, json
+          c = []
+          for x in re.split(r'[\s,，、;；]+', os.environ.get('CODES', '').upper()):
+              if re.fullmatch(r'[A-Z0-9]{4,12}', x) and x not in c: c.append(x)
+          if not c: raise SystemExit('沒有看得懂的短碼')
+          print('list=' + json.dumps(c[:10]))
+          PY
   run:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        code: ${{ fromJSON(needs.plan.outputs.list) }}
     steps:
       - uses: actions/checkout@v4
       - name: KataGo 與模型（有快取就不重抓）
@@ -35,10 +55,44 @@ jobs:
         env:
           KATAGO: ./kg/katago
           MODEL: ./kg/model.bin.gz
-          CODE: ${{ inputs.code }}
+          CODE: ${{ matrix.code }}
         run: python3 run.py "$CODE"
       - uses: actions/upload-artifact@v4
         with:
-          name: v2-${{ inputs.code }}
+          name: v2-${{ matrix.code }}
           path: out/
           retention-days: 30
+  publish:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: v2-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2-*
+          path: new
+          merge-multiple: true
+      - name: 放上清單網頁
+        run: |
+          ls new 2>/dev/null || { echo "這一輪沒有跑成功的棋譜"; exit 0; }
+          cp new/*.html new/*.json site/
+          python3 src/mkindex.py site
+          cd site
+          git config user.name "kifu-v2"; git config user.email "noreply@github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "v2.0 講評更新"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase -q; python3 ../src/mkindex.py . ; git add -A; git commit -q -m "清單更新" || true; done
+          exit 1
